@@ -1,0 +1,8 @@
+#!/bin/bash
+
+echo "Mounting GCS bucket ${BUCKET} to ${MOUNT_POINT}..."
+gcsfuse --key-file /etc/gcloud/key.json ${BUCKET} ${MOUNT_POINT}/
+
+cd /bucket
+
+exec "$@"
