@@ -1,0 +1,11 @@
+version: "3"
+
+services:
+  editor:
+    image: palehorse/gcp-cs-vim:latest
+    privileged: true
+    environment:
+      BUCKET: bucket.smartz.com
+      KEY_FILE: /etc/gcp-cs-vim/key.json
+    volumes:
+      - ./joel-storage.json:/etc/gcloud/key.json
